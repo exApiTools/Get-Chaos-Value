@@ -23,6 +23,7 @@ public class CollectiveApiData
     public CurrencyOverviewData.RootObject Ducats { get; set; } = new();
     public CurrencyOverviewData.RootObject Threads { get; set; } = new();
     public Visceras.RootObject Visceras { get; set; } = new();
+    public Corpses.RootObject Corpses { get; set; } = new();
 
     public Invitations.RootObject Invitations { get; set; } = new();
     public Vials.RootObject Vials { get; set; } = new();

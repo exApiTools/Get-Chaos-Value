@@ -174,11 +174,6 @@ public class CustomItem
                 ItemLevel = @base.CurrencyItemLevel;
             }
 
-            if (itemEntity.TryGetComponent<NecropolisCorpse>(out var corpse))
-            {
-                ItemLevel = corpse.Level;
-            }
-
             if (itemEntity.TryGetComponent<Mods>(out var mods))
             {
                 Rarity = mods.ItemRarity;
@@ -335,6 +330,10 @@ public class CustomItem
         else if (Path.StartsWith("Metadata/Items/Viscera/", StringComparison.Ordinal))
         {
             ItemType = ItemTypes.Viscera;
+        }
+        else if (ClassName == "ItemisedCorpse")
+        {
+            ItemType = ItemTypes.Corpse;
         }
         else if (BaseName == "Imprinted Bestiary Orb")
         {

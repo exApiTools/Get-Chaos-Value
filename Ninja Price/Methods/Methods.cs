@@ -500,6 +500,16 @@ public partial class Main
 
                         break;
                     }
+                    case ItemTypes.Corpse:
+                        var corpseSearch = (CollectedData.Corpses.Lines ?? []).Find(x => x.Name == item.BaseName);
+                        if (corpseSearch != null)
+                        {
+                            item.PriceData.MinChaosValue = corpseSearch.ChaosValue ?? 0;
+                            SetPriceChangeData(item.PriceData, corpseSearch.Sparkline?.TotalChange, corpseSearch.Sparkline?.Data);
+                            item.PriceData.DetailsId = corpseSearch.DetailsId;
+                        }
+
+                        break;
                     case ItemTypes.SkillGem:
                         var displayText = !string.IsNullOrEmpty(item.GemName) ? item.GemName : item.BaseName;
                         var fittingGems = CollectedData.SkillGems.Lines

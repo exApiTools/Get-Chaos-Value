@@ -48,6 +48,7 @@ public partial class Main
     private const string VialUrl = "https://poe.ninja/poe1/api/economy/stash/current/item/overview?league={0}&type=Vial";
     private const string BaseTypeUrl = "https://poe.ninja/poe1/api/economy/stash/current/item/overview?league={0}&type=BaseType";
     private const string ViscerasUrl = "https://poe.ninja/poe1/api/economy/stash/current/item/overview?league={0}&type=Viscera";
+    private const string CorpsesUrl = "https://poe.ninja/poe1/api/economy/stash/current/item/overview?league={0}&type=Corpse";
 
     private class LeagueMetadata
     {
@@ -117,6 +118,7 @@ public partial class Main
                 await LoadData<ValdoMaps.RootObject>("ValdoMaps.json", ValdoMapsUrl, league, tryWebFirst, t => newData.ValdoMaps = t);
                 await LoadData<BaseTypes.RootObject>("BaseTypes.json", BaseTypeUrl, league, tryWebFirst, t => newData.BaseType = t);
                 await LoadData<Visceras.RootObject>("Visceras.json", ViscerasUrl, league, tryWebFirst, t => newData.Visceras = t);
+                await LoadData<Corpses.RootObject>("Corpses.json", CorpsesUrl, league, tryWebFirst, t => newData.Corpses = t);
 
                 new FileInfo(metadataPath).Directory?.Create();
                 await File.WriteAllTextAsync(metadataPath, JsonConvert.SerializeObject(new LeagueMetadata { LastLoadTime = DateTime.UtcNow }));

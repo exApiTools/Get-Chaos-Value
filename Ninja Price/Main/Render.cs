@@ -474,6 +474,7 @@ public partial class Main
             case ItemTypes.ClusterJewel:
             case ItemTypes.InscribedUltimatum:
             case ItemTypes.Beast:
+            case ItemTypes.Corpse:
                 if (priceInDivines >= 0.1)
                     AddText($"\nDivine: {priceInDivinesText}d");
 

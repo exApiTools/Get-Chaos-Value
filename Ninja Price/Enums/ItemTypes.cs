@@ -39,4 +39,5 @@ public enum ItemTypes
     Ducat,
     Thread,
     Viscera,
+    Corpse,
 }
