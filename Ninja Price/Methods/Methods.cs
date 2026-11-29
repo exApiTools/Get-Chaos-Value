@@ -294,11 +294,8 @@ public partial class Main
         try
         {
             item.PriceData.ChangeSparkline7Days = [];
-            if(item.BaseName.Contains("Rogue's Marker"))
-            {
-                item.PriceData.MinChaosValue = 0;
-            }
-            else if (!Settings.ValuationDisablingSettings.IsValuationDisabled(item.ItemType))
+
+            if (!Settings.ValuationDisablingSettings.IsValuationDisabled(item.ItemType))
             {
                 switch (item.ItemType) // easier to get data for each item type and handle logic based on that
                 {
